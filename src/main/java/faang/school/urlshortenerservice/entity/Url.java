@@ -9,8 +9,12 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.validator.constraints.URL;
@@ -19,13 +23,15 @@ import java.time.LocalDateTime;
 
 @Entity
 @Builder
-@Data
-@ToString
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 @Table(name = "url")
 public class Url {
 
     @Id
-    @Column(name = "hash", length = 6)
+    @Column(name = "hash")
     private String hash;
     @Column(name = "url", unique = true)
     private String url;

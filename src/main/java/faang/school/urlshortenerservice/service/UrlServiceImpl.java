@@ -12,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -33,13 +32,20 @@ public class UrlServiceImpl implements UrlService {
     @Transactional
     @Override
     public String createShortUrl(UrlRequestDto urlRequest) {
+        log.info("Continue created URLSERVICE");
         String hash = hashCache.getHashFromQueue();
         Url url = Url.builder()
                 .hash(hash)
-                .url(urlRequest.getUrlDto())
-                .expirationTime(LocalDateTime.now())
+                .url(urlRequest.getUrl())
+                .expirationTime(LocalDateTime.now().plusMinutes(5L))
                 .build();
-        urlRepository.save(url);
+        try{
+            urlRepository.save(url);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw e;
+        }
+        log.info("save in DB URL");
         return hash;
     }
 

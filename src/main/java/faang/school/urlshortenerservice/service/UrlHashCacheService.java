@@ -5,6 +5,7 @@ import faang.school.urlshortenerservice.dto.url.UrlRequestDto;
 import faang.school.urlshortenerservice.dto.url.UrlResponseDto;
 import faang.school.urlshortenerservice.entity.Url;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.redisson.Redisson;
 import org.redisson.api.RMap;
 import org.redisson.api.RedissonClient;
@@ -21,6 +22,7 @@ import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class UrlHashCacheService {
 
     private final UrlService urlService;
@@ -28,6 +30,7 @@ public class UrlHashCacheService {
     private String shortUrl;
 
     public UrlResponseDto createShortUrl(UrlRequestDto urlRequest) {
+        log.info("start created url URLHASHCACHESERVICE");
         String hashUrl = urlService.createShortUrl(urlRequest);
 
         URI newUrl = UriComponentsBuilder

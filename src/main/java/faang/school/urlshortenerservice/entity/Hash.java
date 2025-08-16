@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 @Table(name = "hash")
 public class Hash {
     @Id
-    @Column(name = "hash", length = 6)
+    @Column(name = "hash")
     private String hash;
 
     public Hash(String hash) {
